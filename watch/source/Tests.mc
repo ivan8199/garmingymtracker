@@ -7,11 +7,11 @@ function tapCountsDownAndClears(logger as Logger) as Boolean {
     for (var i = 0; i < 3; i++) {
         set.tap();
     }
-    Test.assertEqual(set.reps, 8);
+    Test.assertEqual(set.reps as Number, 8);
     for (var i = 0; i < 8; i++) {
         set.tap();
     }
-    Test.assertEqual(set.reps, 0);
+    Test.assertEqual(set.reps as Number, 0);
     set.tap();
     return set.reps == null;
 }
@@ -33,7 +33,7 @@ function correctingRepsKeepsTheRestRunning(logger as Logger) as Boolean {
     var workout = new Workout(PushDay.build(), 0);
     workout.tapSet(0, 1000);
     workout.tapSet(0, 9000);
-    Test.assertEqual(workout.rest.elapsedSeconds(11000), 10);
+    Test.assertEqual(workout.rest.elapsedSeconds(11000) as Number, 10);
     // Clearing the set that started the rest stops it
     for (var i = 0; i < 10; i++) {
         workout.tapSet(0, 9000);

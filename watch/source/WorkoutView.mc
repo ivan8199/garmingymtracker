@@ -87,7 +87,7 @@ class WorkoutView extends WatchUi.View {
         }
         var step = 2 * radius + gap;
         var x = _width / 2 + position * step - (count - 1) * step / 2;
-        var y = isWarmup ? _height * 47 / 100 : _height * (hasWarmups ? 66 : 57) / 100;
+        var y = isWarmup ? _height * 47 / 100 : _height * (hasWarmups ? 65 : 57) / 100;
         return [x, y, radius];
     }
 
@@ -153,11 +153,12 @@ class WorkoutView extends WatchUi.View {
                 color = Draw.MISSED;
             }
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_width / 2, _height * 83 / 100, Graphics.FONT_NUMBER_MILD, Format.clock(elapsed), Draw.CENTER);
+            dc.drawText(_width / 2, _height * 84 / 100, Graphics.FONT_NUMBER_MILD, Format.clock(elapsed), Draw.CENTER);
         }
         var hint = "";
         if (exercise.isComplete()) {
-            hint = _workout.index + 1 < _workout.exercises.size() ? "Swipe up" : "Finish";
+            // To the next exercise, or to the finish question after the last one
+            hint = "Swipe up";
         } else if (elapsed != null) {
             hint = "of " + Format.clock(rest.targetSeconds);
         }
